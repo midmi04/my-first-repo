@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공직사회 초과근무수당 계산기</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: #f3f6fb;
+      color: #1f2937;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 32px;
+      border-radius: 22px;
+      box-shadow: 0 16px 35px rgba(37, 99, 235, 0.25);
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: -0.8px;
+    }
+
+    .header p {
+      margin: 0;
+      line-height: 1.6;
+      color: #dbeafe;
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .card h2 {
+      margin: 0 0 18px;
+      font-size: 20px;
+      color: #111827;
+      letter-spacing: -0.4px;
+    }
+
+    .section-title {
+      margin: 26px 0 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1e3a8a;
+      border-left: 4px solid #2563eb;
+      padding-left: 10px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 13px;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.2s;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: #6b7280;
+      line-height: 1.55;
+      margin-top: -4px;
+      margin-bottom: 12px;
+    }
+
+    .btn-area {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    button {
+      flex: 1;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .result-box {
+      display: grid;
+      gap: 14px;
+    }
+
+    .result-item {
+      padding: 18px;
+      border-radius: 16px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .result-item .title {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .result-item .value {
+      font-size: 24px;
+      font-weight: 900;
+      color: #111827;
+      letter-spacing: -0.5px;
+    }
+
+    .result-item.main {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .result-item.main .value {
+      font-size: 32px;
+      color: #1d4ed8;
+    }
+
+    .table-wrap {
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    th {
+      background: #f3f4f6;
+      color: #374151;
+      font-weight: 800;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .header {
+        padding: 24px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>공직사회 초과근무수당 계산기</h1>
+      <p>
+        시간외근무, 야간근무, 휴일근무 시간을 입력하면 예상 수당을 자동 계산합니다.
+        기관별 지급기준, 직급별 단가, 월별 인정상한은 다를 수 있으므로 내부 기준에 맞게 조정해 사용하세요.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>입력 정보 <span class="badge">월 단위 계산</span></h2>
+
+        <div class="section-title">1. 단가 설정</div>
+
+        <div class="form-row">
+          <label for="rateMode">단가 입력 방식</label>
+          <select id="rateMode" onchange="toggleRateMode()">
+            <option value="manual">시간당 단가 직접 입력</option>
+            <option value="auto">봉급월액 기준 자동 계산</option>
+          </select>
+        </div>
+
+        <div id="manualRateBox">
+          <div class="form-row">
+            <label for="hourlyRate">시간외근무 단가</label>
+            <input type="number" id="hourlyRate" value="12000" min="0" step="10" />
+          </div>
+          <div class="hint">예: 직급별 시간외근무수당 단가표의 1시간 단가를 입력</div>
+        </div>
+
+        <div id="autoRateBox" style="display: none;">
+          <div class="form-row">
+            <label for="monthlySalary">봉급월액</label>
+            <input type="number" id="monthlySalary" value="2500000" min="0" step="1000" />
+          </div>
+
+          <div class="form-row">
+            <label for="salaryRate">적용률</label>
+            <input type="number" id="salaryRate" value="55" min="0" step="0.1" />
+          </div>
+
+          <div class="form-row">
+            <label for="standardHours">월 기준시간</label>
+            <input type="number" id="standardHours" value="209" min="1" step="1" />
+          </div>
+
+          <div class="form-row">
+            <label for="overtimePremium">시간외 가산율</label>
+            <input type="number" id="overtimePremium" value="150" min="0" step="1" />
+          </div>
+
+          <div class="hint">
+            기본 예시식: 봉급월액 × 55% ÷ 209시간 × 150%  
+            실제 적용 봉급월액·기준호봉·단가는 직종 및 지침에 따라 달라질 수 있습니다.
+          </div>
+        </div>
+
+        <div class="section-title">2. 근무시간 입력</div>
+
+        <div class="form-row">
+          <label for="overtimeHours">시간외근무 시간</label>
+          <input type="number" id="overtimeHours" value="20" min="0" step="0.5" />
+        </div>
+
+        <div class="form-row">
+          <label for="deductHours">공제 시간</label>
+          <input type="number" id="deductHours" value="0" min="0" step="0.5" />
+        </div>
+        <div class="hint">기관 기준상 제외해야 하는 식사시간, 미인정 시간 등이 있으면 입력</div>
+
+        <div class="form-row">
+          <label for="monthlyLimit">월 인정 상한시간</label>
+          <input type="number" id="monthlyLimit" value="57" min="0" step="0.5" />
+        </div>
+
+        <div class="form-row">
+          <label for="nightHours">야간근무 시간</label>
+          <input type="number" id="nightHours" value="0" min="0" step="0.5" />
+        </div>
+
+        <div class="form-row">
+          <label for="holidayHours">휴일근무 시간</label>
+          <input type="number" id="holidayHours" value="0" min="0" step="0.5" />
+        </div>
+
+        <div class="section-title">3. 야간·휴일 단가 설정</div>
+
+        <div class="form-row">
+          <label for="nightMultiplier">야간근무 배율</label>
+          <input type="number" id="nightMultiplier" value="0.5" min="0" step="0.1" />
+        </div>
+
+        <div class="form-row">
+          <label for="holidayMultiplier">휴일근무 배율</label>
+          <input type="number" id="holidayMultiplier" value="1.5" min="0" step="0.1" />
+        </div>
+
+        <div class="hint">
+          예시 배율입니다. 기관별 수당 산식이 별도 단가표 방식이면 배율을 조정하거나 시간당 단가를 별도로 반영하세요.
+        </div>
+
+        <div class="btn-area">
+          <button class="btn-primary" onclick="calculatePay()">계산하기</button>
+          <button class="btn-secondary" onclick="resetForm()">초기화</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>계산 결과</h2>
+
+        <div class="result-box">
+          <div class="result-item main">
+            <div class="title">예상 총 지급액</div>
+            <div class="value" id="totalPay">0원</div>
+          </div>
+
+          <div class="result-item">
+            <div class="title">적용 시간외근무 단가</div>
+            <div class="value" id="appliedRate">0원</div>
+          </div>
+
+          <div class="result-item">
+            <div class="title">인정 시간외근무 시간</div>
+            <div class="value" id="recognizedHours">0시간</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>인정시간</th>
+                <th>단가/배율</th>
+                <th>금액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>시간외근무수당</td>
+                <td id="tableOvertimeHours">0시간</td>
+                <td id="tableOvertimeRate">0원</td>
+                <td id="tableOvertimePay">0원</td>
+              </tr>
+              <tr>
+                <td>야간근무수당</td>
+                <td id="tableNightHours">0시간</td>
+                <td id="tableNightRate">0배</td>
+                <td id="tableNightPay">0원</td>
+              </tr>
+              <tr>
+                <td>휴일근무수당</td>
+                <td id="tableHolidayHours">0시간</td>
+                <td id="tableHolidayRate">0배</td>
+                <td id="tableHolidayPay">0원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notice">
+          <strong>유의사항</strong><br />
+          본 계산기는 내부 검토·개인 확인용 예시 도구입니다.
+          실제 지급액은 공무원수당 관련 규정, 인사혁신처·행정안전부 지침,
+          직급별 단가표, 기관 복무관리 기준, 월별 인정상한, 사전명령·사후승인 여부에 따라 달라질 수 있습니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getNumber(id) {
+      const value = parseFloat(document.getElementById(id).value);
+      return isNaN(value) ? 0 : value;
+    }
+
+    function formatWon(value) {
+      return Math.round(value).toLocaleString("ko-KR") + "원";
+    }
+
+    function formatHour(value) {
+      return value.toLocaleString("ko-KR", {
+        minimumFractionDigits: value % 1 === 0 ? 0 : 1,
+        maximumFractionDigits: 1
+      }) + "시간";
+    }
+
+    function toggleRateMode() {
+      const mode = document.getElementById("rateMode").value;
+      const manualBox = document.getElementById("manualRateBox");
+      const autoBox = document.getElementById("autoRateBox");
+
+      if (mode === "manual") {
+        manualBox.style.display = "block";
+        autoBox.style.display = "none";
+      } else {
+        manualBox.style.display = "none";
+        autoBox.style.display = "block";
+      }
+
+      calculatePay();
+    }
+
+    function getHourlyRate() {
+      const mode = document.getElementById("rateMode").value;
+
+      if (mode === "manual") {
+        return getNumber("hourlyRate");
+      }
+
+      const monthlySalary = getNumber("monthlySalary");
+      const salaryRate = getNumber("salaryRate") / 100;
+      const standardHours = getNumber("standardHours");
+      const overtimePremium = getNumber("overtimePremium") / 100;
+
+      if (standardHours <= 0) {
+        return 0;
+      }
+
+      return monthlySalary * salaryRate / standardHours * overtimePremium;
+    }
+
+    function calculatePay() {
+      const hourlyRate = getHourlyRate();
+
+      const overtimeHours = getNumber("overtimeHours");
+      const deductHours = getNumber("deductHours");
+      const monthlyLimit = getNumber("monthlyLimit");
+
+      const nightHours = getNumber("nightHours");
+      const holidayHours = getNumber("holidayHours");
+
+      const nightMultiplier = getNumber("nightMultiplier");
+      const holidayMultiplier = getNumber("holidayMultiplier");
+
+      let recognizedOvertimeHours = Math.max(0, overtimeHours - deductHours);
+
+      if (monthlyLimit > 0) {
+        recognizedOvertimeHours = Math.min(recognizedOvertimeHours, monthlyLimit);
+      }
+
+      const overtimePay = recognizedOvertimeHours * hourlyRate;
+      const nightPay = nightHours * hourlyRate * nightMultiplier;
+      const holidayPay = holidayHours * hourlyRate * holidayMultiplier;
+      const totalPay = overtimePay + nightPay + holidayPay;
+
+      document.getElementById("totalPay").textContent = formatWon(totalPay);
+      document.getElementById("appliedRate").textContent = formatWon(hourlyRate);
+      document.getElementById("recognizedHours").textContent = formatHour(recognizedOvertimeHours);
+
+      document.getElementById("tableOvertimeHours").textContent = formatHour(recognizedOvertimeHours);
+      document.getElementById("tableOvertimeRate").textContent = formatWon(hourlyRate);
+      document.getElementById("tableOvertimePay").textContent = formatWon(overtimePay);
+
+      document.getElementById("tableNightHours").textContent = formatHour(nightHours);
+      document.getElementById("tableNightRate").textContent = nightMultiplier + "배";
+      document.getElementById("tableNightPay").textContent = formatWon(nightPay);
+
+      document.getElementById("tableHolidayHours").textContent = formatHour(holidayHours);
+      document.getElementById("tableHolidayRate").textContent = holidayMultiplier + "배";
+      document.getElementById("tableHolidayPay").textContent = formatWon(holidayPay);
+    }
+
+    function resetForm() {
+      document.getElementById("rateMode").value = "manual";
+      document.getElementById("hourlyRate").value = 12000;
+      document.getElementById("monthlySalary").value = 2500000;
+      document.getElementById("salaryRate").value = 55;
+      document.getElementById("standardHours").value = 209;
+      document.getElementById("overtimePremium").value = 150;
+
+      document.getElementById("overtimeHours").value = 20;
+      document.getElementById("deductHours").value = 0;
+      document.getElementById("monthlyLimit").value = 57;
+      document.getElementById("nightHours").value = 0;
+      document.getElementById("holidayHours").value = 0;
+      document.getElementById("nightMultiplier").value = 0.5;
+      document.getElementById("holidayMultiplier").value = 1.5;
+
+      toggleRateMode();
+      calculatePay();
+    }
+
+    const inputs = document.querySelectorAll("input, select");
+    inputs.forEach(input => {
+      input.addEventListener("input", calculatePay);
+      input.addEventListener("change", calculatePay);
+    });
+
+    calculatePay();
+  </script>
+</body>
+</html>
